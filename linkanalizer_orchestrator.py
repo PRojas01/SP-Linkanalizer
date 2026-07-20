@@ -15,8 +15,8 @@ from typing import Any
 import linkanalizer_core as core
 from linkanalizer_scraper import capture_url
 
-OLLAMA_URL = os.getenv("LINKANALYZER_OLLAMA_URL", "http://192.168.18.100:11434").rstrip("/")
-OLLAMA_MODEL = os.getenv("LINKANALYZER_OLLAMA_MODEL", "redia-fast")
+OLLAMA_URL = os.getenv("LINKANALYZER_OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
+OLLAMA_MODEL = os.getenv("LINKANALYZER_OLLAMA_MODEL", "llama3.2")
 LOCAL_PROVIDER = os.getenv("LINKANALYZER_LOCAL_PROVIDER", "ollama").lower()
 LOCAL_TIMEOUT = int(os.getenv("LINKANALYZER_LOCAL_TIMEOUT", "300"))
 
@@ -112,8 +112,8 @@ def local_ollama_available() -> bool:
         return False
     try:
         result = subprocess.run(
-            [curl_bin, "-s", "-m", "5", f"{OLLAMA_URL}/api/tags"],
-            capture_output=True, text=True, timeout=10,
+            [curl_bin, "-s", "-m", "2", f"{OLLAMA_URL}/api/tags"],
+            capture_output=True, text=True, timeout=3,
         )
         return result.returncode == 0 and '"models"' in result.stdout
     except Exception:
