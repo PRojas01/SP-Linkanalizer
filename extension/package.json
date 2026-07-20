@@ -2,7 +2,7 @@
   "name": "sp-linkanalizer",
   "displayName": "SP-Linkanalizer",
   "description": "Inteligencia social local-first: análisis de publicaciones, sentimiento, verificación y más, directamente desde el editor.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "publisher": "PRojas01",
   "license": "MIT",
   "repository": {

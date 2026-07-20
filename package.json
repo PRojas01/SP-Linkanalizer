@@ -1,6 +1,6 @@
 {
   "name": "sp-linkanalizer",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Social intelligence local-first con Codex y MCP",
   "private": false,
   "type": "module",
