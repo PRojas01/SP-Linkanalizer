@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "linkanalizer": {
+      "type": "local",
+      "command": ["node", "${CLAUDE_PROJECT_DIR:-.}/scripts/mcp_server.mjs"],
+      "enabled": true
+    }
+  }
+}

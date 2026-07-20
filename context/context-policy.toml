@@ -1,0 +1,38 @@
+[context]
+graph = "context/project.llgr.zlib"
+source_dirs = ["src", "app", "lib", "docs", "README.md", "operations"]
+default_profile = "coding"
+max_tokens = 3000
+exclude_paths = ["node_modules", "dist", "build", ".git", "context", ".venv", "venv", "tmp", "__pycache__", ".pytest_cache", "coverage", ".tox"]
+incremental = true
+scan_code = true
+
+[profiles.coding]
+include = ["decision", "architecture", "requirement", "constraint", "document", "section", "text", "list_item", "code_block", "python_function", "python_class", "python_method", "js_function", "js_route", "config_file", "dependency"]
+exclude_status = ["superseded", "deprecated", "archived"]
+priority = ["decision", "constraint", "architecture", "requirement", "python_class", "js_route", "section", "text"]
+
+[profiles.debugging]
+include = ["issue", "log", "risk", "service", "document", "section", "text", "list_item", "code_block", "python_function", "python_method"]
+exclude_status = ["archived"]
+priority = ["issue", "log", "risk", "service", "python_function", "section", "text"]
+
+[profiles.review]
+include = ["requirement", "risk", "constraint", "decision", "document", "section", "text", "list_item", "code_block", "python_class", "python_function"]
+exclude_status = ["superseded", "deprecated", "archived"]
+priority = ["risk", "constraint", "requirement", "decision", "python_class", "section", "text"]
+
+[profiles.planning]
+include = ["roadmap", "backlog", "decision", "risk", "requirement", "document", "section", "text", "list_item"]
+exclude_status = ["superseded", "archived"]
+priority = ["roadmap", "risk", "requirement", "decision", "section", "text"]
+
+[profiles.architecture]
+include = ["architecture", "decision", "constraint", "service", "api", "document", "section", "text", "code_block", "python_class", "js_route", "dependency"]
+exclude_status = ["superseded", "deprecated", "archived"]
+priority = ["architecture", "decision", "constraint", "service", "python_class", "js_route", "section", "text"]
+
+[profiles.handoff]
+include = ["decision", "task", "issue", "risk", "roadmap", "document", "section", "text", "list_item"]
+exclude_status = ["archived"]
+priority = ["task", "issue", "risk", "decision", "roadmap", "section", "text"]

@@ -1,0 +1,16 @@
+{
+  "status": "ok",
+  "project_path": "/media/master/Datos_3/_consolidado/cliente-b-devcontrol-suite/linkAnalizer",
+  "graph": "/media/master/Datos_3/_consolidado/cliente-b-devcontrol-suite/linkAnalizer/context/project.llgr.zlib",
+  "sources_total": 1,
+  "sources_changed": 1,
+  "sources_unchanged": 0,
+  "source_tokens_total": 1156,
+  "source_bytes": 4996,
+  "nodes": 61,
+  "edges": 60,
+  "raw_bytes": 18788,
+  "compressed_bytes": 3532,
+  "elapsed_ms": 5.56,
+  "incremental": true
+}

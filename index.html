@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Analiza conversaciones sociales con trazabilidad, Codex y MCP." />
+    <title>LinkAnalizer · Social intelligence</title>
+    <link rel="stylesheet" href="static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Inicio de LinkAnalizer">
+        <span class="brand-mark">L</span>
+        <span>LinkAnalizer</span>
+      </a>
+      <nav aria-label="Estado del sistema">
+        <span id="local-status" class="status-chip"><i></i> Comprobando local</span>
+        <span id="codex-status" class="status-chip"><i></i> Comprobando Codex</span>
+        <span id="mcp-status" class="status-chip"><i></i> Comprobando MCP</span>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">SOCIAL INTELLIGENCE · LOCAL FIRST</p>
+          <h1>De un enlace a una lectura clara de la conversación.</h1>
+          <p class="lede">Conecta una fuente autorizada, combina distintos análisis y conserva la evidencia, las estadísticas y el contexto en un solo flujo.</p>
+        </div>
+        <div class="hero-proof" aria-label="Características">
+          <span><b>01</b> Solo lectura</span>
+          <span><b>02</b> Evidencia trazable</span>
+          <span><b>03</b> Codex + MCP</span>
+        </div>
+      </section>
+
+      <section class="app-grid">
+        <article class="composer">
+          <div class="section-heading">
+            <div><p class="eyebrow">NUEVO ANÁLISIS</p><h2>Configura la investigación</h2></div>
+            <span class="step">01</span>
+          </div>
+
+          <form id="analysis-form">
+            <fieldset>
+              <legend>Selecciona la fuente</legend>
+              <div class="source-grid">
+                <label class="source-card"><input type="radio" name="source" value="facebook" required /><span class="source-icon fb">f</span><b>Facebook</b></label>
+                <label class="source-card"><input type="radio" name="source" value="instagram" /><span class="source-icon ig">◎</span><b>Instagram</b></label>
+                <label class="source-card"><input type="radio" name="source" value="youtube" /><span class="source-icon yt">▶</span><b>YouTube</b></label>
+                <label class="source-card"><input type="radio" name="source" value="tiktok" /><span class="source-icon tk">♪</span><b>TikTok</b></label>
+                <label class="source-card"><input type="radio" name="source" value="x" /><span class="source-icon x">X</span><b>X</b></label>
+                <label class="source-card"><input type="radio" name="source" value="linkedin" /><span class="source-icon in">in</span><b>LinkedIn</b></label>
+                <label class="source-card"><input type="radio" name="source" value="reddit" /><span class="source-icon rd">r/</span><b>Reddit</b></label>
+                <label class="source-card"><input type="radio" name="source" value="web" /><span class="source-icon web">↗</span><b>Web</b></label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="url">Enlace de la publicación o conversación</label>
+              <div class="input-shell"><span>↗</span><input id="url" name="url" type="url" placeholder="https://www.facebook.com/…" autocomplete="url" required /></div>
+            </div>
+
+            <div class="two-column">
+              <div class="field">
+                <label for="connectionType">Conexión autorizada</label>
+                <select id="connectionType" name="connectionType" required>
+                  <option value="" selected disabled>Selecciona el acceso</option>
+                  <option value="supervised_session">Sesión local supervisada</option>
+                  <option value="public_url">Enlace público</option>
+                  <option value="official_api">API oficial / conector</option>
+                  <option value="exported_data">Datos exportados</option>
+                </select>
+              </div>
+              <div class="field compact-note">
+                <span>ACCESO PROTEGIDO</span>
+                <p id="connection-help">No se solicitan contraseñas, cookies ni tokens.</p>
+              </div>
+            </div>
+
+            <fieldset>
+              <legend>¿Qué quieres descubrir? <small>Selecciona una o más</small></legend>
+              <div class="analysis-grid">
+                <label class="analysis-card"><input type="checkbox" name="analysisTypes" value="sentimiento" /><span>◐</span><b>Sentimientos</b><small>Positivo, neutral y negativo</small></label>
+                <label class="analysis-card"><input type="checkbox" name="analysisTypes" value="datos" /><span>▥</span><b>Datos y métricas</b><small>Volumen, porcentajes y alcance</small></label>
+                <label class="analysis-card"><input type="checkbox" name="analysisTypes" value="temas" /><span>⌁</span><b>Temas</b><small>Patrones y asuntos recurrentes</small></label>
+                <label class="analysis-card"><input type="checkbox" name="analysisTypes" value="audiencia" /><span>◉</span><b>Audiencia</b><small>Necesidades y objeciones</small></label>
+                <label class="analysis-card"><input type="checkbox" name="analysisTypes" value="engagement" /><span>↗</span><b>Interacción</b><small>Respuesta y rendimiento</small></label>
+                <label class="analysis-card"><input type="checkbox" name="analysisTypes" value="moderacion" /><span>◇</span><b>Riesgos</b><small>Toxicidad, spam y señales</small></label>
+                <label class="analysis-card"><input type="checkbox" name="analysisTypes" value="intencion" /><span>◎</span><b>Intención</b><small>Compra, ayuda u oportunidad</small></label>
+                <label class="analysis-card"><input type="checkbox" name="analysisTypes" value="recomendaciones" /><span>→</span><b>Acciones</b><small>Próximos pasos priorizados</small></label>
+                <label class="analysis-card verification-card"><input type="checkbox" name="analysisTypes" value="verificacion" /><span>✓</span><b>Verificación</b><small>Contraste con fuentes confiables</small></label>
+              </div>
+              <p id="analysis-error" class="field-error" hidden>Selecciona al menos un análisis.</p>
+            </fieldset>
+
+            <div class="field">
+              <label for="context">Contexto para el agente <small>opcional</small></label>
+              <textarea id="context" name="context" maxlength="2000" placeholder="Ej.: interpreta los comentarios en relación con la promesa principal de la publicación."></textarea>
+            </div>
+
+            <div class="submit-row">
+              <p><b>Control humano</b><br />La navegación permanece visible y en modo lectura.</p>
+              <button type="submit">Iniciar análisis <span>→</span></button>
+            </div>
+          </form>
+        </article>
+
+        <aside class="side-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">PIPELINE</p><h2>Cómo se procesa</h2></div>
+            <span class="step muted">02</span>
+          </div>
+          <ol class="pipeline">
+            <li class="active"><i>1</i><div><b>Solicitud</b><span>URL, fuente, acceso y objetivos</span></div></li>
+            <li><i>2</i><div><b>Captura autorizada</b><span>Publicación, métricas y muestra visible</span></div></li>
+            <li><i>3</i><div><b>Análisis reproducible</b><span>Estadísticas, sentimientos y temas</span></div></li>
+            <li><i>4</i><div><b>Informe conectado</b><span>Codex guarda el resultado vía LinkAnalizer</span></div></li>
+          </ol>
+          <div class="security-card">
+            <span class="lock">⌾</span>
+            <div><b>Privacidad por diseño</b><p>El contenido se guarda localmente. Nunca pegues credenciales ni códigos de acceso.</p></div>
+          </div>
+          <div class="recent">
+            <div class="recent-heading"><b>Análisis recientes</b><button id="refresh-jobs" type="button">Actualizar</button></div>
+            <div id="recent-jobs" class="recent-list"><p class="empty">Todavía no hay solicitudes.</p></div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="result" class="result" hidden aria-live="polite"></section>
+      <section id="report" class="report-card" hidden aria-live="polite"></section>
+    </main>
+
+    <footer><span>LinkAnalizer 0.2.0</span><span>Solo lectura · trazabilidad · datos mínimos</span></footer>
+    <script src="static/app.js"></script>
+  </body>
+</html>

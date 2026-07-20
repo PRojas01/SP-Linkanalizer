@@ -1,0 +1,7 @@
+data/jobs/*.json
+data/mcp-smoke/
+__pycache__/
+*.pyc
+server.*.log
+node_modules/
+dist/

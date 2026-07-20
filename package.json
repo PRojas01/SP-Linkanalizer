@@ -1,0 +1,28 @@
+{
+  "name": "sp-linkanalizer",
+  "version": "0.3.0",
+  "description": "Social intelligence local-first con Codex y MCP",
+  "private": false,
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PRojas01/SP-Linkanalizer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/PRojas01/SP-Linkanalizer/issues"
+  },
+  "homepage": "https://github.com/PRojas01/SP-Linkanalizer#readme",
+  "scripts": {
+    "mcp": "node scripts/mcp_server.mjs",
+    "test:mcp": "node tests/mcp_smoke.mjs",
+    "test:python": "python -m unittest discover -s tests -p \"test_*.py\" -v",
+    "check": "node --check scripts/mcp_server.mjs && node --check scripts/codex_runner.mjs && node --check static/app.js",
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@openai/codex-sdk": "0.144.5",
+    "zod": "^4.4.3"
+  }
+}

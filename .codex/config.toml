@@ -1,0 +1,3 @@
+[mcp_servers.linkanalizer]
+command = "node"
+args = ["scripts/mcp_server.mjs"]

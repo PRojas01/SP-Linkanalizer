@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "linkanalizer": {
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "./scripts/start-mcp.ps1"
+      ],
+      "cwd": "."
+    }
+  }
+}

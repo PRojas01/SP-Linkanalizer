@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "linkanalizer": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${CLAUDE_PROJECT_DIR:-.}/scripts/mcp_server.mjs"
+      ],
+      "env": {
+        "LINKANALYZER_PROJECT_ROOT": "${CLAUDE_PROJECT_DIR:-.}",
+        "LINKANALYZER_DATA_DIR": "${LOCALAPPDATA}/LinkAnalizer/jobs"
+      }
+    }
+  }
+}

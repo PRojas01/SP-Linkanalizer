@@ -1,0 +1,350 @@
+openapi: "3.1.0"
+info:
+  title: LinkAnalizer API
+  description: |
+    Analiza publicaciones y conversaciones sociales (Facebook, Instagram, TikTok,
+    YouTube, X/Twitter, LinkedIn, Reddit, web) mediante un flujo local, trazable
+    y de solo lectura. Crea solicitudes de análisis, consulta opciones y monitorea
+    resultados.
+  version: "0.3.1"
+  contact:
+    name: LinkAnalizer
+servers:
+  - url: "http://localhost:8000"
+    description: Servidor local de LinkAnalizer
+paths:
+  /api/system-status:
+    get:
+      summary: Estado del sistema
+      description: Devuelve la disponibilidad de los runtimes (Codex, MCP).
+      operationId: getSystemStatus
+      responses:
+        "200":
+          description: Estado del sistema
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  codex:
+                    type: object
+                    properties:
+                      available:
+                        type: boolean
+                      runtime:
+                        type: string
+                    required:
+                      - available
+                      - runtime
+                  mcp:
+                    type: object
+                    properties:
+                      available:
+                        type: boolean
+                      transport:
+                        type: string
+                    required:
+                      - available
+                      - transport
+                required:
+                  - codex
+                  - mcp
+
+  /api/jobs:
+    get:
+      summary: Listar solicitudes
+      description: Devuelve todas las solicitudes de análisis almacenadas localmente.
+      operationId: listJobs
+      responses:
+        "200":
+          description: Lista de solicitudes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  jobs:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Job"
+                required:
+                  - jobs
+    post:
+      summary: Crear solicitud
+      description: Crea una nueva solicitud de análisis social.
+      operationId: createJob
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                url:
+                  type: string
+                  format: uri
+                  description: URL de la publicación o conversación
+                source:
+                  type: string
+                  enum:
+                    - facebook
+                    - instagram
+                    - tiktok
+                    - youtube
+                    - x
+                    - linkedin
+                    - reddit
+                    - web
+                    - marketplace
+                    - otro
+                  description: Red social o fuente
+                connection_type:
+                  type: string
+                  enum:
+                    - public_url
+                    - supervised_session
+                    - official_api
+                    - exported_data
+                  description: Tipo de conexión
+                analysis_types:
+                  type: array
+                  minItems: 1
+                  items:
+                    type: string
+                    enum:
+                      - resumen
+                      - datos
+                      - sentimiento
+                      - temas
+                      - engagement
+                      - audiencia
+                      - preguntas
+                      - intencion
+                      - moderacion
+                      - recomendaciones
+                      - verificacion
+                context:
+                  type: string
+                  maxLength: 2000
+                  description: Contexto adicional opcional
+              required:
+                - url
+                - source
+                - connection_type
+                - analysis_types
+      responses:
+        "201":
+          description: Solicitud creada
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+        "400":
+          description: Datos inválidos
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                required:
+                  - error
+        "413":
+          description: Solicitud demasiado grande
+
+  /api/jobs/{job_id}:
+    get:
+      summary: Consultar solicitud
+      description: Devuelve una solicitud de análisis por su identificador.
+      operationId: getJob
+      parameters:
+        - name: job_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Identificador de la solicitud
+      responses:
+        "200":
+          description: Solicitud encontrada
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+        "404":
+          description: Solicitud no encontrada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                required:
+                  - error
+
+  /api/jobs/{job_id}/run:
+    post:
+      summary: Ejecutar análisis
+      description: Encola una solicitud existente para ser procesada por Codex.
+      operationId: runJob
+      parameters:
+        - name: job_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "202":
+          description: Solicitud aceptada para ejecución
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+        "404":
+          description: Solicitud no encontrada
+        "503":
+          description: Runtime de Codex no disponible
+
+  /api/options:
+    get:
+      summary: Opciones completas
+      description: Devuelve las opciones disponibles para análisis, fuentes y conexiones.
+      operationId: getOptions
+      responses:
+        "200":
+          description: Opciones de configuración
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  analysis:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Option"
+                  sources:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Option"
+                  connections:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Option"
+                required:
+                  - analysis
+                  - sources
+                  - connections
+
+  /api/analysis-options:
+    get:
+      summary: Opciones de análisis
+      description: Devuelve solo las opciones de análisis disponibles.
+      operationId: getAnalysisOptions
+      responses:
+        "200":
+          description: Opciones de análisis
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  options:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Option"
+                required:
+                  - options
+
+components:
+  schemas:
+    Job:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Identificador único de la solicitud
+        url:
+          type: string
+          format: uri
+        source:
+          type: string
+        source_label:
+          type: string
+        connection_type:
+          type: string
+        connection_label:
+          type: string
+        analysis_types:
+          type: array
+          items:
+            type: string
+        analysis_labels:
+          type: array
+          items:
+            type: string
+        context:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        status:
+          type: string
+          description: Estado actual (Pendiente, Evidencia capturada, Analizando con Codex, Completado, Error)
+        handoff:
+          type: string
+        result:
+          type: object
+          description: Informe generado (presente solo cuando status es Completado)
+        error:
+          type: string
+          description: Mensaje de error (presente solo cuando status es Error)
+        provenance:
+          type: object
+          properties:
+            captured_at:
+              type: string
+              format: date-time
+              nullable: true
+            sampling_method:
+              type: string
+              nullable: true
+            visible_comments:
+              type: integer
+              nullable: true
+            available_comments:
+              type: integer
+              nullable: true
+            coverage_percentage:
+              type: number
+              nullable: true
+            publication_complete:
+              type: boolean
+        codex:
+          type: object
+          properties:
+            thread_id:
+              type: string
+            runtime:
+              type: string
+            usage:
+              type: object
+      required:
+        - id
+        - url
+        - source
+        - connection_type
+        - analysis_types
+        - created_at
+        - status
+    Option:
+      type: object
+      properties:
+        value:
+          type: string
+        label:
+          type: string
+      required:
+        - value
+        - label

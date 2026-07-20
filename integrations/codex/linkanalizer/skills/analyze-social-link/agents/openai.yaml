@@ -1,0 +1,14 @@
+interface:
+  display_name: "Analizar enlace social"
+  short_description: "Sentimientos y métricas con procedencia"
+  default_prompt: "Usa $analyze-social-link para analizar esta conversación social."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "linkanalizer"
+      description: "Servidor local de trabajos, evidencia y reportes"
+      transport: "stdio"
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,41 @@
+{
+  "name": "linkanalizer",
+  "version": "0.3.1",
+  "description": "Analiza publicaciones y conversaciones sociales mediante un flujo local, trazable y de solo lectura.",
+  "author": {
+    "name": "LinkAnalizer"
+  },
+  "license": "MIT",
+  "keywords": [
+    "social-listening",
+    "sentiment",
+    "analytics",
+    "mcp"
+  ],
+  "skills": "./.claude/skills/",
+  "mcpServers": {
+    "linkanalizer": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["scripts/mcp_server.mjs"],
+      "env": {
+        "LINKANALYZER_PROJECT_ROOT": ".",
+        "LINKANALYZER_DATA_DIR": "${LOCALAPPDATA}/LinkAnalizer/jobs"
+      }
+    }
+  },
+  "interface": {
+    "displayName": "LinkAnalizer",
+    "shortDescription": "Análisis social trazable y de solo lectura",
+    "longDescription": "Captura evidencia autorizada, calcula estadísticas y genera informes de sentimientos, temas y oportunidades.",
+    "developerName": "LinkAnalizer",
+    "category": "Productivity",
+    "capabilities": ["Read", "Analysis"],
+    "defaultPrompt": [
+      "Analiza los comentarios de esta publicación.",
+      "Calcula sentimientos y temas de este enlace.",
+      "Consulta mis análisis recientes."
+    ],
+    "brandColor": "#F06B45"
+  }
+}

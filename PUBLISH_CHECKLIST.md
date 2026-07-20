@@ -1,0 +1,9 @@
+## linkAnalizer
+- [x] npm install: OK
+- [x] tests Python (unittest): 16 pasaron / 0 fallaron. (El `PermissionError` con `ThreadingHTTPServer` reportado en la primera verificación fue una restricción del sandbox de esa herramienta, no un bug del código — al correr en un shell normal, los 16 tests, incluyendo los de `test_app.py`, pasan limpio.)
+- [x] node --check (mcp_server.mjs, codex_runner.mjs): OK
+- [x] npm run build: OK tras el fix. `scripts/build.ps1` (dependía de PowerShell, inexistente en Linux/macOS) fue reemplazado por `scripts/build.mjs` (Node puro, con escritor de ZIP propio sin dependencias nuevas). `build.ps1` quedó como delegado de una línea para invocación directa en Windows. Build corrido de punta a punta en Linux: genera los 5 paquetes y todos pasan `unzip -t` sin errores.
+- [x] SHA-256 de build-manifest.json coincide con los archivos: SÍ, regenerado y verificado en esta corrida.
+- [x] Consistencia .mcp.json / .codex/config.toml / skills Claude y Codex: rutas hardcodeadas de Windows (`C:\Users\Estudio\...`) eliminadas de `.codex/config.toml` — `scripts/mcp_server.mjs` ya resuelve la ruta correcta relativa a sí mismo cuando esas variables no están seteadas (mismo patrón que ya usaba `.mcp.json` con `${CLAUDE_PROJECT_DIR:-.}`), así que no hizo falta más que borrar lo que sobraba.
+  - Pendiente (no corregido en esta pasada): la skill de Claude sigue siendo más resumida que la de Codex y no conserva el mismo contrato detallado en `references/report-contract.md`. Requiere decisión de contenido, no solo de packaging.
+- Conclusión: build y empaquetado multiplataforma ya funcionan y están verificados de punta a punta en Linux. Queda un pendiente de contenido (nivelar la skill de Claude con la de Codex) antes de considerarlo 100% listo para distribuir en ambas plataformas por igual.

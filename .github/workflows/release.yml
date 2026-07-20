@@ -1,0 +1,102 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Validate JavaScript syntax
+        run: |
+          node --check scripts/mcp_server.mjs
+          node --check scripts/codex_runner.mjs
+          node --check static/app.js
+
+      - name: Compile Python modules
+        run: python -m py_compile app.py linkanalizer_core.py linkanalizer_scraper.py linkanalizer_orchestrator.py
+
+      - name: Run Python tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Run MCP smoke tests
+        run: npm run test:mcp
+        env:
+          LINKANALYZER_MCP_BEARER_TOKEN: mcp-smoke-token
+          LINKANALYZER_TEST_DATA_DIR: data/mcp-smoke
+
+      - name: Build artifacts
+        run: npm run build
+
+      - name: Validate extension package.json
+        run: node -e "const p = require('./extension/package.json'); if (!p.engines?.vscode) throw new Error('Missing engines.vscode'); console.log('extension package.json OK:', p.name, p.version)"
+
+      - name: Package VS Code extension
+        run: |
+          npm install -g @vscode/vsce
+          cd extension
+          vsce package --no-dependencies
+        env:
+          VSCE_SKIP_PUBLISH: true
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifacts
+          path: |
+            dist/*.zip
+            dist/build-manifest.json
+            extension/*.vsix
+          retention-days: 10
+
+  release:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: build-artifacts
+          path: dist
+
+      - name: Validate release version
+        run: |
+          node -e "const p=require('./package.json'); const tag=process.env.GITHUB_REF_NAME; const expected='v' + p.version; if (tag !== expected) throw new Error('Tag ' + tag + ' does not match package version ' + p.version);"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: SP-Linkanalizer ${{ github.ref_name }}
+          draft: false
+          prerelease: false
+          generate_release_notes: true
+          files: |
+            dist/**/*.zip
+            dist/build-manifest.json
+            dist/**/*.vsix
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

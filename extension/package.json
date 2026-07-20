@@ -1,0 +1,103 @@
+{
+  "name": "sp-linkanalizer",
+  "displayName": "SP-Linkanalizer",
+  "description": "Inteligencia social local-first: análisis de publicaciones, sentimiento, verificación y más, directamente desde el editor.",
+  "version": "0.3.0",
+  "publisher": "PRojas01",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PRojas01/SP-Linkanalizer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/PRojas01/SP-Linkanalizer/issues"
+  },
+  "homepage": "https://github.com/PRojas01/SP-Linkanalizer#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "social",
+    "analysis",
+    "sentiment",
+    "verification",
+    "mcp",
+    "facebook",
+    "instagram",
+    "tiktok",
+    "youtube",
+    "linkedin"
+  ],
+  "activationEvents": [],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "linkanalizer-panel",
+          "title": "SP-Linkanalizer",
+          "icon": "$(graph)"
+        }
+      ]
+    },
+    "views": {
+      "linkanalizer-panel": [
+        {
+          "type": "webview",
+          "id": "linkanalizer.dashboard",
+          "name": "Dashboard de análisis"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "linkanalizer.dashboard.focus",
+        "title": "SP-Linkanalizer: Abrir panel de análisis",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "linkanalizer.newAnalysis",
+        "title": "SP-Linkanalizer: Nuevo análisis social",
+        "icon": "$(plus)"
+      },
+      {
+        "command": "linkanalizer.listJobs",
+        "title": "SP-Linkanalizer: Listar análisis recientes",
+        "icon": "$(list-unordered)"
+      },
+      {
+        "command": "linkanalizer.startServer",
+        "title": "SP-Linkanalizer: Iniciar servidor MCP",
+        "icon": "$(play)"
+      },
+      {
+        "command": "linkanalizer.stopServer",
+        "title": "SP-Linkanalizer: Detener servidor MCP",
+        "icon": "$(debug-stop)"
+      }
+    ],
+    "configuration": {
+      "title": "SP-Linkanalizer",
+      "properties": {
+        "linkanalizer.projectRoot": {
+          "type": "string",
+          "default": "${workspaceFolder}",
+          "description": "Ruta al directorio raíz del proyecto SP-Linkanalizer."
+        },
+        "linkanalizer.serverPort": {
+          "type": "number",
+          "default": 8000,
+          "description": "Puerto del servidor web local de SP-Linkanalizer."
+        },
+        "linkanalizer.autoStart": {
+          "type": "boolean",
+          "default": false,
+          "description": "Iniciar el servidor MCP automáticamente al abrir el panel."
+        }
+      }
+    }
+  }
+}
